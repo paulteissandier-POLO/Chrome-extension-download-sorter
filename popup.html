@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Sorter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📁 Download Sorter</h1>
+      <p class="subtitle">Organize your downloads automatically</p>
+    </header>
+
+    <!-- Active Downloads Section -->
+    <section class="section" id="activeDownloadsSection">
+      <h2>Active Downloads</h2>
+      <div id="activeDownloadsList" class="downloads-list">
+        <p class="empty-state">No active downloads</p>
+      </div>
+    </section>
+
+    <!-- Project Folders Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Project Folders</h2>
+        <button id="addFolderBtn" class="btn btn-primary btn-small">+ Add Folder</button>
+      </div>
+      <div id="projectFoldersList" class="folders-list">
+        <p class="empty-state">No project folders yet. Add one to get started!</p>
+      </div>
+    </section>
+
+    <!-- Recent Downloads Section -->
+    <section class="section" id="recentDownloadsSection">
+      <h2>Recent Downloads</h2>
+      <div id="recentDownloadsList" class="downloads-list">
+        <p class="empty-state">No recent downloads</p>
+      </div>
+    </section>
+
+    <!-- Add Folder Modal -->
+    <div id="addFolderModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Add Project Folder</h3>
+        <input type="text" id="folderNameInput" placeholder="e.g., Dissertation, Work Projects" maxlength="50">
+        <div class="modal-actions">
+          <button id="saveFolderBtn" class="btn btn-primary">Save</button>
+          <button id="cancelFolderBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Folder Modal -->
+    <div id="changeFolderModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Change Download Location</h3>
+        <p id="changeFolderFileName" class="file-name"></p>
+        <select id="folderSelect" class="folder-select">
+          <option value="">Default Downloads</option>
+        </select>
+        <div id="createFolderSection" style="margin-top: 10px; display: none;">
+          <input type="text" id="newFolderNameInput" placeholder="Enter folder name" maxlength="50" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-top: 10px;">
+          <button id="createFolderToggleBtn" class="btn btn-secondary btn-small" style="width: 100%;">+ Create New Folder</button>
+        </div>
+        <div class="modal-actions">
+          <button id="saveChangeBtn" class="btn btn-primary">Save</button>
+          <button id="cancelChangeBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+
